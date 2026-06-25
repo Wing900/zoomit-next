@@ -1,0 +1,45 @@
+# ---- Build output ----
+build/
+out/
+dist/
+
+# ---- Compiled binaries ----
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.obj
+*.idb
+*.iobj
+*.ipdb
+
+# ---- Visual Studio ----
+/.vs/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.ipch
+*.VC.db
+*.VC.opendb
+
+# ---- CMake ----
+CMakeCache.txt
+CMakeUserPresets.json
+CMakeFiles/
+cmake_install.cmake
+
+# ---- vcpkg ----
+vcpkg_installed/
+
+# ---- Logs / temp ----
+*.log
+*.tmp
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+nul
+elevate.json
