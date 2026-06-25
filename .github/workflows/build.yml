@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [ "master" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "master" ]
   workflow_dispatch:
@@ -29,16 +30,41 @@ jobs:
             mingw-w64-x86_64-ninja
             mingw-w64-x86_64-nlohmann-json
 
-      - name: Configure (CMake + Ninja)
-        run: |
-          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
-        run: |
-          cmake --build build
+        run: cmake --build build
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: zoomit-next-windows-x64
           path: build/zoomit.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: zoomit-next-windows-x64
+          path: .
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            --title "${{ github.ref_name }}" \
+            --generate-notes \
+            zoomit.exe
